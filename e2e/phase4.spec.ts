@@ -29,6 +29,7 @@ test('activity empty state with reduced motion', async () => {
   const refuseDemo = options.locator('.refuse-demo');
   await expect(refuseDemo).toHaveAttribute('aria-hidden', 'true');
   await expect(refuseDemo.locator('.rd-chip')).toBeVisible();
+  await expect(refuseDemo.locator('.rd-chip')).toHaveText('Refused');
   await expect(refuseDemo.locator('.rd-chip')).toHaveCSS('opacity', '1');
   await expect(refuseDemo.locator('.rd-cursor')).not.toBeVisible();
   const rdSend = refuseDemo.locator('.rd-send');
