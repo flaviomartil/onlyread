@@ -23,6 +23,18 @@ test.beforeAll(async () => {
 });
 test.afterAll(async () => { await h.stop(); });
 
+test('activity empty state with reduced motion', async () => {
+  const options = await optionsPage();
+  await options.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(options.locator('.activity-empty .words b')).toHaveText('Nothing refused yet');
+  const refuseDemo = options.locator('.refuse-demo');
+  await expect(refuseDemo).toHaveAttribute('aria-hidden', 'true');
+  await expect(refuseDemo.locator('.rd-chip')).toBeVisible();
+  await expect(refuseDemo.locator('.rd-cursor')).not.toBeVisible();
+  const rdSend = refuseDemo.locator('.rd-send');
+  await expect(rdSend).toHaveCSS('animation', 'none');
+});
+
 const mockList = async () => ((await (await fetch(`${h.base}/cloud/__mock`)).json()) as { state: { managed: { enabled: boolean; version: number; customSites: { id: string; name: string }[] } } }).state.managed;
 const optionsPage = async () => {
   const options = await h.ctx.newPage();
