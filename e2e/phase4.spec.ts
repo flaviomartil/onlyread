@@ -33,11 +33,11 @@ test('activity empty state with reduced motion', async () => {
   await expect(refuseDemo.locator('.rd-chip')).toHaveCSS('opacity', '1');
   await expect(refuseDemo.locator('.rd-cursor')).not.toBeVisible();
   const rdSend = refuseDemo.locator('.rd-send');
-  await expect(rdSend).toHaveCSS('animation', 'none');
+  await expect(rdSend).toHaveCSS('animation-name', 'none');
   const rdLock = refuseDemo.locator('.rd-lock');
-  await expect(rdLock).toHaveCSS('animation', 'none');
+  await expect(rdLock).toHaveCSS('animation-name', 'none');
   const rdLockSvg = rdLock.locator('svg');
-  await expect(rdLockSvg).toHaveCSS('animation', 'none');
+  await expect(rdLockSvg).toHaveCSS('animation-name', 'none');
 });
 
 const mockList = async () => ((await (await fetch(`${h.base}/cloud/__mock`)).json()) as { state: { managed: { enabled: boolean; version: number; customSites: { id: string; name: string }[] } } }).state.managed;
