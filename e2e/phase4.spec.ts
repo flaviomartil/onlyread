@@ -31,6 +31,7 @@ test('activity empty state with reduced motion', async () => {
   await expect(refuseDemo.locator('.rd-chip')).toBeVisible();
   await expect(refuseDemo.locator('.rd-chip')).toHaveText('Refused');
   await expect(refuseDemo.locator('.rd-chip')).toHaveCSS('opacity', '1');
+  await expect(refuseDemo.locator('.rd-chip')).toHaveCSS('animation-name', 'none');
   await expect(refuseDemo.locator('.rd-cursor')).not.toBeVisible();
   const rdSend = refuseDemo.locator('.rd-send');
   await expect(rdSend).toHaveCSS('animation-name', 'none');
